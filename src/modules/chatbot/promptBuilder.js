@@ -18,7 +18,14 @@ Rules:
 `;
 };
 
-export const buildUserPrompt = ({ question, intent, filters, chartContext, analyticsContext }) => {
+export const buildUserPrompt = ({
+  question,
+  intent,
+  filters,
+  chartContext,
+  analyticsContext,
+  responseStyle,
+}) => {
   return `
 User question:
 ${question}
@@ -35,11 +42,23 @@ ${JSON.stringify(chartContext || {}, null, 2)}
 Analytics context from backend:
 ${JSON.stringify(analyticsContext || {}, null, 2)}
 
-Instructions:
-- answer using the analytics context above
-- if the question is comparative, compare clearly
-- if the question is about trends, explain what changed and why based on the provided data
-- if the question asks for recommendations, prioritize actionable items
-- if the context is not enough, say what is missing
+Response style:
+${responseStyle || "standard"}
+
+Response rules:
+- Answer the user's exact question first.
+- For direct factual questions, keep the answer short and specific.
+- Do not add recommendations, next steps, or extra commentary unless the user asks for them.
+- Do not mention unrelated metrics unless they are necessary to answer the question.
+- If listing items, list only the most relevant ones.
+- If the question asks "which" or "what", start with the direct answer immediately.
+- Use simple English.
+- Do not say "based on the data" unless necessary.
+
+Additional formatting rules:
+- If responseStyle is "direct", answer in 2 to 4 sentences maximum.
+- If responseStyle is "direct", do not add recommendations unless explicitly requested.
+- If responseStyle is "decision", include priority reasoning.
+- If responseStyle is "explanatory", explain the pattern clearly.
 `;
 };

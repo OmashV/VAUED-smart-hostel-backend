@@ -30,10 +30,11 @@ export const explainChart = asyncHandler(async (req, res) => {
 });
 
 export const getSuggestedInsights = asyncHandler(async (req, res) => {
-  const { filters } = req.body;
+  const { filters, chartContext } = req.body;
 
   const data = await suggestInsights({
     filters,
+    chartContext,
   });
 
   return sendSuccess(res, data, "Suggested insights generated successfully");

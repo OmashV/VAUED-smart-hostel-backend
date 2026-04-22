@@ -14,4 +14,5 @@ export const chatbotExplainChartBodySchema = z.object({
 
 export const chatbotSuggestInsightsBodySchema = z.object({
   filters: commonFilterSchema.optional(),
+  chartContext: z.record(z.string(), z.any()).optional(),
 });
