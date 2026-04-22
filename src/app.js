@@ -4,6 +4,13 @@ import env from "./config/env.js";
 import notFound from "./middlewares/notFound.js";
 import errorHandler from "./middlewares/errorHandler.js";
 
+import analyticsRoutes from "./modules/analytics/analytics.routes.js";
+import ownerRoutes from "./modules/owner/owner.routes.js";
+import wardenRoutes from "./modules/warden/warden.routes.js";
+import securityRoutes from "./modules/security/security.routes.js";
+import studentRoutes from "./modules/student/student.routes.js";
+import chatbotRoutes from "./modules/chatbot/chatbot.routes.js";
+
 const app = express();
 
 app.use(
@@ -29,6 +36,13 @@ app.get("/api/health", (req, res) => {
     message: "API is healthy",
   });
 });
+
+app.use("/api/analytics", analyticsRoutes);
+app.use("/api/owner", ownerRoutes);
+app.use("/api/warden", wardenRoutes);
+app.use("/api/security", securityRoutes);
+app.use("/api/student", studentRoutes);
+app.use("/api/chatbot", chatbotRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

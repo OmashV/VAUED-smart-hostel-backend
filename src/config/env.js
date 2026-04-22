@@ -7,6 +7,8 @@ const env = {
   mongoUri: process.env.MONGO_URI,
   nodeEnv: process.env.NODE_ENV || "development",
   clientUrl: process.env.CLIENT_URL || "http://localhost:5173",
+  groqApiKey: process.env.GROQ_API_KEY,
+  groqModel: process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
 };
 
 if (!env.mongoUri) {
